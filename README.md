@@ -79,9 +79,3 @@ Because `validation.csv` spans strictly future dates (Nov–Dec 2025), we use a 
 | **Oct 2025 Internal Test (`n=4,853`)** | **CatBoost (`iter=891`)** | **123.36** | **652.22** | **0.8179** | **5.19** |
 
 Final model refit on **47,325** eligible Jan–Oct 2025 rows (`iterations=980`), producing 12,000 validation predictions (`mean=$2,354.03`, `median=$2,034.74`) and 31 December predictions (`$814.01`–`$828.96`).
-
-## Known Limitations
-
-1. **December Signal Availability**: `december-chart-inputs.csv` omits `market_index` and `quote_signal`, so December predictions use training-median imputation for those signals and vary solely by calendar features.
-2. **Seasonal Market Shift**: `validation.csv` (Nov–Dec 2025) has a lower average `market_index` (`0.927`) than Jan–Oct 2025 (`1.083`), which can introduce mild regime drift.
-3. **Hidden Ground Truth**: `score.py` validates output schema, row counts, and positivity; Spotter computes final hidden validation metrics after submission.
